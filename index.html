@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحة المنتج التفاعلية</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .hero-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            animation: slideUp 1s ease forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            /*border-radius: 50%;*/
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            margin: 0 auto 30px;
+            /*animation: rotate 10s linear infinite;*/
+            box-shadow: 0 15px 35px rgba(255, 154, 158, 0.3);
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .interactive-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-direction: column;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-left: 15px;
+            animation: bounce 2s infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card-icon img {
+             width: 200px !important;
+             height: auto !important;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .card-content {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .specs-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .texture-card {
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+        }
+
+        .benefits-card {
+            background: linear-gradient(135deg, #a8edea, #fed6e3);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-list li:hover {
+            padding-right: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .feature-list li::before {
+            content: '✨';
+            margin-left: 10px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .benefit-tag {
+            background: rgba(255,255,255,0.8);
+            color: #2c3e50;
+            padding: 15px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .benefit-tag:hover {
+            background: white;
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Order Form Styles */
+        .order-form-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .field-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            min-width: 85px;
+            max-width: 85px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        input[type="text"],
+        input[type="tel"] {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            text-align: right;
+            transition: all 0.3s;
+            direction: rtl;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        input::placeholder {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            font-size: 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: #3498db;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .quantity-btn:active {
+            transform: scale(0.95);
+        }
+
+        .quantity-display {
+            font-size: 16px;
+            font-weight: bold;
+            color: #2c3e50;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .delivery-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0px;
+            flex: 1;
+            align-items: flex-end;
+        }
+
+        .delivery-option {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 2px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .delivery-option:first-child input[type="checkbox"],
+        .delivery-option:nth-child(2) input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #3498db;
+            margin: 0 6px 0 0;
+            flex-shrink: 0;
+            pointer-events: none;
+        }
+
+        .delivery-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 6px 0 0;
+            white-space: nowrap;
+        }
+
+        .delivery-price {
+            font-size: 14px;
+            font-weight: bold;
+            color: #2c3e50;
+            white-space: nowrap;
+        }
+
+        .total-price {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 18px 0 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-label {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .total-amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .submit-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(39, 174, 96, 0.6);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        @keyframes pulseGreen {
+            0% {
+                box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(39, 174, 96, 0.8);
+            }
+            100% {
+                box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+            }
+        }
+
+        .submit-btn {
+            animation: pulseGreen 2s infinite;
+        }
+
+        .error {
+            border-color: #e74c3c !important;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .cta-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-text {
+            font-size: 1.3rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .interactive-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interactive-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .interactive-button:hover::before {
+            left: 100%;
+        }
+
+        .interactive-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.1;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 50px auto;
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            border: 4px solid rgba(0,0,0,0.1);
+            border-left-color: #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 2000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+                   /* تنسيق صندوق السعر - للشاشات الكبيرة */
+            #productPriceBox {
+                position: absolute;
+                display: inline-block;
+                margin-top: 15px;
+                padding: 1vw 2vw;
+                background: linear-gradient(135deg, #667eea, #764ba2);
+                color: #fff;
+                font-size: 1.2rem;
+                font-weight: bold;
+                border-radius: 1vw;
+                box-shadow: 0 0.5vw 1vw rgba(102, 126, 234, 0.3);
+                left: 5%;
+                bottom: 5%;
+            }
+
+            .product-hero {
+                display: flex;
+                position: relative;
+                flex-direction: column;
+                align-items:center;
+
+}
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+           
+            .interactive-grid {
+                grid-template-columns: 1fr;
+            }
+           
+            .hero-section {
+                padding: 40px 20px;
+            }
+
+            .order-form-section {
+                padding: 25px 15px;
+            }
+
+            label {
+                min-width: 75px;
+                max-width: 75px;
+                font-size: 13px;
+            }
+
+            .total-amount {
+                font-size: 20px;
+            }
+
+            .field-row {
+                gap: 6px;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element" style="left: 10%; animation-delay: 0s;">🌞</div>
+        <div class="floating-element" style="left: 20%; animation-delay: 2s;">🧴</div>
+        <div class="floating-element" style="left: 30%; animation-delay: 4s;">✨</div>
+        <div class="floating-element" style="left: 40%; animation-delay: 6s;">🌿</div>
+        <div class="floating-element" style="left: 50%; animation-delay: 8s;">💧</div>
+        <div class="floating-element" style="left: 60%; animation-delay: 10s;">🛡️</div>
+        <div class="floating-element" style="left: 70%; animation-delay: 12s;">🌾</div>
+        <div class="floating-element" style="left: 80%; animation-delay: 14s;">💚</div>
+    </div>
+
+    <div class="container">
+        <div class="hero-section product-hero">
+            <div class="product-image" id="productImage">
+                <img src="" style="width:100%;height:100%;;object-fit:cover;">
+            </div>
+            <h1 id="productTitle">جاري التحميل...</h1>
+            <p id="productSubtitle">الرجاء الانتظار</p>
+            <div id="productPriceBox"></div>
+        </div>
+
+        <div class="interactive-grid" id="cardsGrid">
+            <div class="loading">
+                <div class="spinner"></div>
+                <p>جاري تحميل البيانات...</p>
+            </div>
+        </div>
+
+        <!-- Order Form Section -->
+        <div class="order-form-section">
+            <div class="form-container">
+                <form id="orderForm" novalidate>
+                    <div class="form-group">
+                        <div class="field-row">
+                            <label for="fullName">الاسم الكامل</label>
+                            <input type="text" id="fullName" autocomplete="Name" placeholder="مثلا: محمد محمد" required>
+                        </div>
+                        <div class="error-message" id="nameError">الرجاء إدخال الاسم الكامل</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="field-row">
+                            <label for="address">العنوان</label>
+                            <input type="text" id="address" autocomplete="street-address" placeholder="مثلا: وهران بلدية الساتيبة" required>
+                        </div>
+                        <div class="error-message" id="addressError">الرجاء إدخال العنوان</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="field-row">
+                            <label for="phone">رقم الهاتف</label>
+                            <input type="tel" id="phone" autocomplete="tel" placeholder="0560×××××××" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="error-message" id="phoneError">الرجاء إدخال رقم هاتف صحيح (10 أرقام)</div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="field-row">
+                            <span for="quantity">الكمية</span>
+                            <div class="quantity-control">
+                                <button type="button" class="quantity-btn" onclick="decreaseQuantity()">−</button>
+                                <span class="quantity-display" id="quantity">1</span>
+                                <button type="button" class="quantity-btn" onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="field-row">
+                            <span for="delivery-option">التوصيل الى</span>
+                            <div class="delivery-options">
+                                <div class="delivery-option" onclick="selectDelivery('office')">
+                                    <input type="checkbox" id="office" onclick="event.stopPropagation();">
+                                    <span class="delivery-label">المكتب</span>
+                                    <span class="delivery-price">600 دج</span>
+                                </div>
+                                <div class="delivery-option" onclick="selectDelivery('home')">
+                                    <input type="checkbox" id="home" onclick="event.stopPropagation();">
+                                    <span class="delivery-label">المنزل</span>
+                                    <span style="display: inline-block; width: 4px;"></span>
+                                    <span class="delivery-price">800 دج</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="error-message" id="deliveryError">الرجاء اختيار طريقة التوصيل</div>
+                    </div>
+
+                    <div class="total-price">
+                        <span class="total-label">السعر النهائي</span>
+                        <span class="total-amount" id="totalPrice">87890</span>
+                    </div>
+
+                    <button type="submit" class="submit-btn">إرسال الطلب</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <div class="cta-content">
+                <h2 class="cta-title" id="ctaTitle">✨ لماذا هذا المنتج؟ ✨</h2>
+                <p class="cta-text" id="ctaText">
+                    الخيار المثالي لمن يبحث عن حماية قوية وعناية طبيعية في منتج واحد
+                </p>
+                <button class="interactive-button" onclick="showModal('summary')">
+                    اعرف المزيد ✨
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Modals Container -->
+    <div id="modalsContainer"></div>
+
+    <script>
+        // ============================================
+        // الإعدادات - ضع رابط Web App هنا
+        // ============================================
+        const CONFIG = {
+            // 🔴非常重要: 把你的 Google Apps Script Web App URL 粘贴在这里
+            // 🔴VERY IMPORTANT: Replace with your actual Web App URL after deployment
+            APPS_SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwc2vDLRUrfEPThUhI0Zjo21Q-Nfck4VsCypMOC-PnuS8nrpYEs0ZAg_aMg1VEtTl7iYQ/exec',
+                           // https://script.google.com/macros/s/AKfycbwc2vDLRUrfEPThUhI0Zjo21Q-Nfck4VsCypMOC-PnuS8nrpYEs0ZAg_aMg1VEtTl7iYQ/exec
+                           // https://script.google.com/macros/s/AKfycbwc2vDLRUrfEPThUhI0Zjo21Q-Nfck4VsCypMOC-PnuS8nrpYEs0ZAg_aMg1VEtTl7iYQ/exec
+            // Fallback data when Google Sheets is not connected
+            DEFAULT_DATA: {
+                product_title: "I'm From Rice Sunscreen",
+                product_subtitle: "واقي الشمس الكوري الأكثر شهرة في العالم",
+                product_image: "",
+                base_price: 6000,
+                delivery_office: 600,
+                delivery_home: 800,
+                card1_icon: "",
+                card1_title: "المواصفات الأساسية",
+                card1_class: "specs-card",
+                card1_item1: "SPF 50+ PA++++ - حماية قوية من الأشعة",
+                card1_item2: "41% مستخلص أرز غوامي طبيعي",
+                card1_item3: "واقي شمس معدني 100%",
+                card1_item4: "حجم 50 مل مناسب للاستخدام اليومي",
+                card2_icon: "",
+                card2_title: "خصائص الملمس",
+                card2_class: "texture-card",
+                card2_item1: "ملمس حريري يندمج بسرعة",
+                card2_item2: "لا يترك أثر أبيض على البشرة",
+                card2_item3: "لمسة نهائية مطفية وطبيعية",
+                card2_item4: "رائحة لطيفة ومنعشة",
+                card3_icon: "",
+                card3_title: "الفوائد الرئيسية",
+                card3_class: "benefits-card",
+                card3_benefit1_icon: "🛡️",
+                card3_benefit1_text: "حماية فائقة",
+                card3_benefit2_icon: "🧹",
+                card3_benefit2_text: "تنظيف طبيعي",
+                card3_benefit3_icon: "💚",
+                card3_benefit3_text: "للبشرة الحساسة",
+                card3_benefit4_icon: "🐠",
+                card3_benefit4_text: "صديق البيئة",
+                card3_benefit5_icon: "🚫",
+                card3_benefit5_text: "خالٍ من الضرر",
+                card3_benefit6_icon: "🌿",
+                card3_benefit6_text: "طبيعي 100%",
+                cta_title: "✨ لماذا I'm From Rice Sunscreen؟ ✨",
+                cta_text: "الخيار المثالي لمن يبحث عن حماية قوية وعناية طبيعية في منتج واحد<br><strong>مناسب لجميع أنواع البشرة، خاصة الحساسة منها</strong>",
+                modal_specs_title: "🔬 المواصفات التفصيلية",
+                modal_specs_content: "<p><strong>SPF 50+ PA++++:</strong> يوفر حماية استثنائية من أشعة UVA و UVB الضارة</p><p><strong>41% مستخلص أرز غوامي:</strong> يساعد في تنظيف الشوائب وتحسين نعومة البشرة</p>",
+                modal_texture_title: "✨ تجربة الملمس الفريدة",
+                modal_texture_content: "<p><strong>ملمس حريري:</strong> يتميز بقوام رطب وحريري يندمج بسرعة مع البشرة</p>",
+                modal_benefits_title: "💎 الفوائد الشاملة",
+                modal_benefits_content: "<p><strong>🛡️ حماية فائقة:</strong> من الأشعة فوق البنفسجية الضارة</p>",
+                modal_summary_title: "🌟 الملخص الشامل",
+                modal_summary_content: "<p>منتج رائع يجمع بين الحماية والعناية الطبيعية</p>"
+            }
+        };
+
+        // ============================================
+        // دوال تحميل البيانات
+        // ============================================
+
+        // Load product data from Google Sheets
+        async function loadProductData() {
+            try {
+                // Check if Web App URL is configured
+                if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
+                    console.warn('Web App URL not configured. Using default data.');
+                    return CONFIG.DEFAULT_DATA;
+                }
+
+                const response = await fetch(CONFIG.APPS_SCRIPT_URL);
+                
+                if (!response.ok) {
+                    console.warn('Failed to fetch from Google Sheets:', response.status);
+                    return CONFIG.DEFAULT_DATA;
+                }
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    console.warn('Error from Apps Script:', data.error);
+                    return CONFIG.DEFAULT_DATA;
+                }
+                
+                // Map Google Sheets data to our format
+                return {
+                    product_title: data.product_title || CONFIG.DEFAULT_DATA.product_title,
+                    product_subtitle: data.product_subtitle || CONFIG.DEFAULT_DATA.product_subtitle,
+                    product_image: data.product_image || CONFIG.DEFAULT_DATA.product_image,
+                    base_price: Number(data.base_price) || CONFIG.DEFAULT_DATA.base_price,
+                    delivery_office: Number(data.delivery_office) || CONFIG.DEFAULT_DATA.delivery_office,
+                    delivery_home: Number(data.delivery_home) || CONFIG.DEFAULT_DATA.delivery_home,
+                    card1_icon: data.card1_icon || CONFIG.DEFAULT_DATA.card1_icon,
+                    card1_title: data.card1_title || CONFIG.DEFAULT_DATA.card1_title,
+                    card1_class: data.card1_class || CONFIG.DEFAULT_DATA.card1_class,
+                    card1_item1: data.card1_item1 || CONFIG.DEFAULT_DATA.card1_item1,
+                    card1_item2: data.card1_item2 || CONFIG.DEFAULT_DATA.card1_item2,
+                    card1_item3: data.card1_item3 || CONFIG.DEFAULT_DATA.card1_item3,
+                    card1_item4: data.card1_item4 || CONFIG.DEFAULT_DATA.card1_item4,
+                    card2_icon: data.card2_icon || CONFIG.DEFAULT_DATA.card2_icon,
+                    card2_title: data.card2_title || CONFIG.DEFAULT_DATA.card2_title,
+                    card2_class: data.card2_class || CONFIG.DEFAULT_DATA.card2_class,
+                    card2_item1: data.card2_item1 || CONFIG.DEFAULT_DATA.card2_item1,
+                    card2_item2: data.card2_item2 || CONFIG.DEFAULT_DATA.card2_item2,
+                    card2_item3: data.card2_item3 || CONFIG.DEFAULT_DATA.card2_item3,
+                    card2_item4: data.card2_item4 || CONFIG.DEFAULT_DATA.card2_item4,
+                    card3_icon: data.card3_icon || CONFIG.DEFAULT_DATA.card3_icon,
+                    card3_title: data.card3_title || CONFIG.DEFAULT_DATA.card3_title,
+                    card3_class: data.card3_class || CONFIG.DEFAULT_DATA.card3_class,
+                    card3_benefit1_icon: data.card3_benefit1_icon || CONFIG.DEFAULT_DATA.card3_benefit1_icon,
+                    card3_benefit1_text: data.card3_benefit1_text || CONFIG.DEFAULT_DATA.card3_benefit1_text,
+                    card3_benefit2_icon: data.card3_benefit2_icon || CONFIG.DEFAULT_DATA.card3_benefit2_icon,
+                    card3_benefit2_text: data.card3_benefit2_text || CONFIG.DEFAULT_DATA.card3_benefit2_text,
+                    card3_benefit3_icon: data.card3_benefit3_icon || CONFIG.DEFAULT_DATA.card3_benefit3_icon,
+                    card3_benefit3_text: data.card3_benefit3_text || CONFIG.DEFAULT_DATA.card3_benefit3_text,
+                    card3_benefit4_icon: data.card3_benefit4_icon || CONFIG.DEFAULT_DATA.card3_benefit4_icon,
+                    card3_benefit4_text: data.card3_benefit4_text || CONFIG.DEFAULT_DATA.card3_benefit4_text,
+                    card3_benefit5_icon: data.card3_benefit5_icon || CONFIG.DEFAULT_DATA.card3_benefit5_icon,
+                    card3_benefit5_text: data.card3_benefit5_text || CONFIG.DEFAULT_DATA.card3_benefit5_text,
+                    card3_benefit6_icon: data.card3_benefit6_icon || CONFIG.DEFAULT_DATA.card3_benefit6_icon,
+                    card3_benefit6_text: data.card3_benefit6_text || CONFIG.DEFAULT_DATA.card3_benefit6_text,
+                    cta_title: data.cta_title || CONFIG.DEFAULT_DATA.cta_title,
+                    cta_text: data.cta_text || CONFIG.DEFAULT_DATA.cta_text,
+                    modal_specs_title: data.modal_specs_title || CONFIG.DEFAULT_DATA.modal_specs_title,
+                    modal_specs_content: data.modal_specs_content || CONFIG.DEFAULT_DATA.modal_specs_content,
+                    modal_texture_title: data.modal_texture_title || CONFIG.DEFAULT_DATA.modal_texture_title,
+                    modal_texture_content: data.modal_texture_content || CONFIG.DEFAULT_DATA.modal_texture_content,
+                    modal_benefits_title: data.modal_benefits_title || CONFIG.DEFAULT_DATA.modal_benefits_title,
+                    modal_benefits_content: data.modal_benefits_content || CONFIG.DEFAULT_DATA.modal_benefits_content,
+                    modal_summary_title: data.modal_summary_title || CONFIG.DEFAULT_DATA.modal_summary_title,
+                    modal_summary_content: data.modal_summary_content || CONFIG.DEFAULT_DATA.modal_summary_content
+                };
+            } catch (e) {
+                console.error('Error loading product data:', e);
+                return CONFIG.DEFAULT_DATA;
+            }
+        }
+
+        // ============================================
+        // دوال عرض الصفحة
+        // ============================================
+
+        function renderPage(data) {
+            // Hero Section
+            document.getElementById('productImage').innerHTML =
+    '<img src="' + data.product_image + '" style="width:100%;height:100%;;object-fit:cover;">';
+            document.getElementById('productTitle').textContent = data.product_title;
+            document.getElementById('productSubtitle').textContent = data.product_subtitle;
+            document.getElementById('productPriceBox').textContent = data.base_price +'دج';
+
+            // Cards Grid
+            const cardsHTML = `
+                <div class="card ${data.card1_class}" onclick="showModal('specs')">
+                    <div class="card-header">
+                        <div class="card-icon"><img src="${data.card1_icon}" style="width:100%;height:100%;;object-fit:cover;"></div>
+                        <br>
+                        <div class="card-title">${data.card1_title}</div>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>${data.card1_item1}</li>
+                            <li>${data.card1_item2}</li>
+                            <li>${data.card1_item3}</li>
+                            <li>${data.card1_item4}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card ${data.card2_class}" onclick="showModal('texture')"> 
+                    <div class="card-header">
+                    <div class="card-icon"><img src="${data.card2_icon}" style="width:100%;height:100%;;object-fit:cover;"></div>
+                    <br>
+                        <div class="card-title">${data.card2_title}</div>
+                    </div>
+                    <div class="card-content">
+                        <ul class="feature-list">
+                            <li>${data.card2_item1}</li>
+                            <li>${data.card2_item2}</li>
+                            <li>${data.card2_item3}</li>
+                            <li>${data.card2_item4}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card ${data.card3_class}" onclick="showModal('benefits')">   
+                    <div class="card-header">
+                        <div class="card-icon"><img src="${data.card3_icon}" style="width:100%;height:100%;;object-fit:cover;"></div>  
+                        <br>
+                        <div class="card-title">${data.card3_title}</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="benefits-grid">
+                            <div class="benefit-tag">${data.card3_benefit1_icon} ${data.card3_benefit1_text}</div>
+                            <div class="benefit-tag">${data.card3_benefit2_icon} ${data.card3_benefit2_text}</div>
+                            <div class="benefit-tag">${data.card3_benefit3_icon} ${data.card3_benefit3_text}</div>
+                            <div class="benefit-tag">${data.card3_benefit4_icon} ${data.card3_benefit4_text}</div>
+                            <div class="benefit-tag">${data.card3_benefit5_icon} ${data.card3_benefit5_text}</div>
+                            <div class="benefit-tag">${data.card3_benefit6_icon} ${data.card3_benefit6_text}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('cardsGrid').innerHTML = cardsHTML;
+
+            // CTA Section
+            document.getElementById('ctaTitle').innerHTML = data.cta_title;
+            document.getElementById('ctaText').innerHTML = data.cta_text;
+
+            // Modals
+            const modalsHTML = `
+                <div id="specs-modal" class="modal">
+                    <div class="modal-content">
+                        <button class="close-modal" onclick="closeModal('specs')">×</button>
+                        <h2>${data.modal_specs_title}</h2>
+                        <div>${data.modal_specs_content}</div>
+                    </div>
+                </div>
+
+                <div id="texture-modal" class="modal">
+                    <div class="modal-content">
+                        <button class="close-modal" onclick="closeModal('texture')">×</button>
+                        <h2>${data.modal_texture_title}</h2>
+                        <div>${data.modal_texture_content}</div>
+                    </div>
+                </div>
+
+                <div id="benefits-modal" class="modal">
+                    <div class="modal-content">
+                        <button class="close-modal" onclick="closeModal('benefits')">×</button>
+                        <h2>${data.modal_benefits_title}</h2>
+                        <div>${data.modal_benefits_content}</div>
+                    </div>
+                </div>
+
+                <div id="summary-modal" class="modal">
+                    <div class="modal-content">
+                        <button class="close-modal" onclick="closeModal('summary')">×</button>
+                        <h2>${data.modal_summary_title}</h2>
+                        <div>${data.modal_summary_content}</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modalsContainer').innerHTML = modalsHTML;
+            
+            // Update prices
+            BASE_PRICE = data.base_price;
+            document.getElementById('totalPrice').innerText =
+            data.base_price;
+            calculateTotal();
+        }
+
+        // ============================================
+        // دوال المودال
+        // ============================================
+
+        function showModal(modalId) {
+            const modal = document.getElementById(modalId + '-modal');
+            if (modal) {
+                modal.style.display = 'block';
+                setTimeout(() => {
+                    modal.classList.add('active');
+                }, 10);
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId + '-modal');
+            if (modal) {
+                modal.classList.remove('active');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+                setTimeout(() => {
+                    event.target.style.display = 'none';
+                }, 300);
+            }
+        }
+
+        // ============================================
+        // دوال نموذج الطلب
+        // ============================================
+
+        let quantity = 1;
+        let deliveryType = null;
+        let BASE_PRICE = CONFIG.DEFAULT_DATA.base_price;
+
+        function increaseQuantity() {
+            if (quantity < 10) {
+                quantity++;
+                updateQuantityDisplay();
+                calculateTotal();
+            } else {
+                showToast('الحد الأقصى للكمية هو 50 ', 'error');
+            }
+        }
+
+        function decreaseQuantity() {
+            if (quantity > 1) {
+                quantity--;
+                updateQuantityDisplay();
+                calculateTotal();
+            }
+        }
+
+        function updateQuantityDisplay() {
+            document.getElementById('quantity').textContent = quantity;
+        }
+
+        function selectDelivery(type) {
+            const officeCheckbox = document.getElementById('office');
+            const homeCheckbox = document.getElementById('home');
+            const officeOption = officeCheckbox.closest('.delivery-option');
+            const homeOption = homeCheckbox.closest('.delivery-option');
+            
+            if (type === 'office') {
+                officeCheckbox.checked = true;
+                homeCheckbox.checked = false;
+                officeOption.classList.add('active');
+                homeOption.classList.remove('active');
+                deliveryType = 'office';
+            } else if (type === 'home') {
+                homeCheckbox.checked = true;
+                officeCheckbox.checked = false;
+                homeOption.classList.add('active');
+                officeOption.classList.remove('active');
+                deliveryType = 'home';
+            }
+            
+            document.getElementById('deliveryError').style.display = 'none';
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            let deliveryCost = 0;
+            
+            if (deliveryType === 'office') {
+                deliveryCost = 600;
+            } else if (deliveryType === 'home') {
+                deliveryCost = 800;
+            }
+
+            const total = (BASE_PRICE * quantity) + deliveryCost;
+            document.getElementById('totalPrice').textContent = total.toLocaleString('fr-DZ');
+        }
+
+        // ============================================
+        // دوال التحقق
+        // ============================================
+
+        function validateForm() {
+            let isValid = true;
+            
+            const fullName = document.getElementById('fullName');
+            const address = document.getElementById('address');
+            const phone = document.getElementById('phone');
+            
+            // التحقق من الاسم
+            const nameValue = fullName.value.trim();
+            if (nameValue.length < 6 || nameValue.length > 50 || !/^[\u0600-\u06FFa-zA-Z\s]+$/.test(nameValue)) {
+                fullName.classList.add('error');
+                document.getElementById('nameError').textContent = 'الاسم يجب أن يكون بين 6-50 حرف (حروف فقط)';
+                document.getElementById('nameError').style.display = 'block';
+                isValid = false;
+            } else {
+                fullName.classList.remove('error');
+                document.getElementById('nameError').style.display = 'none';
+            }
+            
+            // التحقق من العنوان
+            const addressValue = address.value.trim();
+            if (addressValue.length < 10 || addressValue.length > 100) {
+                address.classList.add('error');
+                document.getElementById('addressError').textContent = 'العنوان يجب أن يكون بين 10-100 حرف';
+                document.getElementById('addressError').style.display = 'block';
+                isValid = false;
+            } else {
+                address.classList.remove('error');
+                document.getElementById('addressError').style.display = 'none';
+            }
+            
+            // التحقق من الهاتف
+            const phoneValue = phone.value.trim();
+            const phoneRegex = /^0[5-7][0-9]{8}$/;
+            if (!phoneRegex.test(phoneValue)) {
+                phone.classList.add('error');
+                document.getElementById('phoneError').textContent = 'رقم هاتف غير صحيح (يجب أن يبدأ بـ 05 أو 06 أو 07)';
+                document.getElementById('phoneError').style.display = 'block';
+                isValid = false;
+            } else {
+                phone.classList.remove('error');
+                document.getElementById('phoneError').style.display = 'none';
+            }
+            
+            // التحقق من التوصيل
+            if (!deliveryType) {
+                document.getElementById('deliveryError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('deliveryError').style.display = 'none';
+            }
+            
+            // التحقق من الكمية
+            if (quantity < 1 || quantity > 10) {
+                showToast('الكمية يجب أن تكون بين 1 و 10', 'error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+
+        // ============================================
+        // دوال إرسال الطلب
+        // ============================================
+
+        let lastSubmitTime = 0;
+
+        function checkSpam() {
+            const currentTime = Date.now();
+            if (currentTime - lastSubmitTime < 5000) {
+                return false;
+            }
+            lastSubmitTime = currentTime;
+            return true;
+        }
+
+        let submissionCount = 0;
+        let submissionResetTime = Date.now();
+
+        function checkSubmissionLimit() {
+            const currentTime = Date.now();
+            if (currentTime - submissionResetTime > 600000) {
+                submissionCount = 0;
+                submissionResetTime = currentTime;
+            }
+            
+            if (submissionCount >= 3) {
+                return false;
+            }
+            
+            submissionCount++;
+            return true;
+        }
+
+        async function submitOrder(orderData) {
+            try {
+                const response = await fetch(CONFIG.APPS_SCRIPT_URL, {
+                    method: 'POST',
+                  body: new URLSearchParams(orderData)
+                });
+                
+                const result = await response.json();
+                return result;
+            } catch (e) {
+                console.error('Error submitting order:', e);
+                return { success: false, error: e.toString() };
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            if (!checkSpam()) {
+                showToast('⏳ الرجاء الانتظار 5 ثواني قبل إرسال طلب آخر', 'error');
+                return;
+            }
+
+            if (!checkSubmissionLimit()) {
+                showToast('⚠️ لقد تجاوزت الحد الأقصى للطلبات. الرجاء الانتظار 10 دقائق', 'error');
+                return;
+            }
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const address = document.getElementById('address').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const total = document.getElementById('totalPrice').textContent;
+            const delivery = deliveryType === 'office' ? 'المكتب (600 دج)' : 'المنزل (800 دج)';
+            const deliveryPrice = deliveryType === 'office' ? 600 : 800;
+
+            const orderData = {
+                name: fullName,
+                address: address,
+                phone: phone,
+                quantity: quantity,
+                delivery: deliveryType === 'office' ? 'المكتب' : 'المنزل',
+                deliveryPrice: deliveryPrice,
+                totalPrice: total
+            };
+
+            // Check if Web App is configured
+            if (!CONFIG.APPS_SCRIPT_URL || CONFIG.APPS_SCRIPT_URL === 'YOUR_WEB_APP_URL_HERE') {
+                // Show success without actually sending
+                showToast('⚠️ لم يتم تكوين Web App. الطلب محفوظ محلياً.', 'error');
+                alert('⚠️ ملاحظة: لم يتم ربط الصفحة بـ Google Sheets بعد!\n\n' +
+                      'يرجى اتباع التعليمات في ملف SETUP.txt لتكوين Web App.\n\n' +
+                      '📋 بيانات الطلب:\n' +
+                      '👤 الاسم: ' + orderData.name + '\n' +
+                      '📍 العنوان: ' + orderData.address + '\n' +
+                      '📱 الهاتف: ' + orderData.phone + '\n' +
+                      '🔢 الكمية: ' + orderData.quantity + '\n' +
+                      '🚚 التوصيل: ' + orderData.delivery + '\n' +
+                      '💰 السعر: ' + orderData.totalPrice);
+            } else {
+                // Submit to Google Sheets
+                const result = await submitOrder(orderData);
+                
+                if (result.success) {
+                    showToast('✅ تم إرسال الطلب بنجاح!', 'success');
+                    alert('✅ تم ارسال طلبك بنجاح شكرا لثقتك سنتصل بك في اقرب وقت لتاكيد طلبك ! \n\n' +
+                          '👤 الاسم: ' + orderData.name + '\n' +
+                          '📍 العنوان: ' + orderData.address + '\n' +
+                          '📱 الهاتف: ' + orderData.phone + '\n' +
+                          '🔢 الكمية: ' + orderData.quantity + '\n' +
+                          '🚚 التوصيل: ' + orderData.delivery + '\n' +
+                          '💰 السعر النهائي: ' + orderData.totalPrice + ' دج\n\n' 
+                          );
+                
+                          
+                } else {
+                    showToast('❌ حدث خطأ: ' + (result.error || 'حاول مرة أخرى'), 'error');
+                    alert('❌ خطأ في إرسال الطلب: ' + (result.error || 'حاول مرة أخرى'));
+                }
+            }
+            
+            // Reset form
+            this.reset();
+            quantity = 1;
+            deliveryType = null;
+            updateQuantityDisplay();
+            document.querySelectorAll('.delivery-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+                cb.checked = false;
+            });
+            calculateTotal();
+        });
+
+        // ============================================
+        // تهيئة الصفحة
+        // ============================================
+
+        async function initPage() {
+            const data = await loadProductData();
+            renderPage(data);
+        }
+
+        window.addEventListener('load', function() {
+            initPage();
+            calculateTotal();
+            
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = (index * 0.2) + 's';
+                card.style.animation = 'slideUp 0.8s ease forwards';
+            });
+        });
+    </script>
+</body>
+</html>
